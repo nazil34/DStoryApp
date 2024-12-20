@@ -1,0 +1,28 @@
+<resources >
+    <string name="app_name" >DStoryApp</string >
+    <string name="upload_camera" >Buka Kamera</string >
+    <string name="upload_gallery" >Pilih dari Galeri</string >
+    <string name="upload" >Tambah ke Story</string >
+    <string name="upload_at" >Upload at</string >
+    <string name="login" >Login</string >
+    <string name="message_login_page">Masukkan dulu datamu ya</string>
+    <string name="title_login_page">Sudah siap berbagai keseharianmu?</string>
+    <string name="email" >Email</string >
+    <string name="password" >Password</string >
+    <string name="title_signup_page">Lengkapi data dirimu di bawah ini ya</string>
+    <string name="name" >Nama</string >
+    <string name="register" >Register</string >
+    <string name="username_user" >Username</string >
+    <string name="gambar_story" >Gambar Story</string >
+    <string name="story_deskripsi" >Deskripsi Story</string >
+    <string name="gambar_yang_akan_diunggah" >gambar yang akan diunggah</string >
+    <string name="message_welcome_page">Mau sharing kegiatanmu? Ayo join Story Dicoding, bagikan berbagai aktivitas seru sehari-harimu </string>
+    <string name="title_welcome_page">Selamat datang di Story Dicoding!</string>
+    <string name="username" >Username</string >
+    <string name="gamabar_logo" >Gamabar Logo</string >
+    <string name="kembali" >Kembali</string >
+    <string name="field_ini_wajib_diisi" >Field ini wajib diisi</string >
+    <string name="input_tidak_valid" >Input tidak valid</string >
+    <string name="berhasil" >Berhasil!</string >
+    <string name="akun_dengan_email_berhasil_dibuat_yuk_login_dulu" >Akun dengan email %1$s berhasil dibuat. Yuk, Login dulu.</string >
+</resources >
