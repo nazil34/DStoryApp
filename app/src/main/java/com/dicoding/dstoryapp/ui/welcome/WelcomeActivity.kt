@@ -13,7 +13,7 @@ import com.dicoding.dstoryapp.databinding.ActivityWellcomeBinding
 import com.dicoding.dstoryapp.ui.auth.login.LoginActivity
 import com.dicoding.dstoryapp.ui.auth.register.RegisterActivity
 
-class WellcomeActivity : AppCompatActivity() {
+class WelcomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityWellcomeBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -1,19 +1,10 @@
 package com.dicoding.dstoryapp.data.remote.response
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.parcelize.Parcelize
 
-data class LoginResponse(
-
-    @field:SerializedName("loginResult")
-	val loginResult: LoginResult? = null,
-
-    @field:SerializedName("error")
-	val error: Boolean? = null,
-
-    @field:SerializedName("message")
-	val message: String? = null
-)
-
+@Parcelize
 data class LoginResult(
 
 	@field:SerializedName("name")
@@ -23,5 +14,8 @@ data class LoginResult(
 	val userId: String? = null,
 
 	@field:SerializedName("token")
-	val token: String? = null
-)
+    var token: String? = null,
+
+	@field:SerializedName("isLogin")
+	var isLogin: Boolean = false
+): Parcelable

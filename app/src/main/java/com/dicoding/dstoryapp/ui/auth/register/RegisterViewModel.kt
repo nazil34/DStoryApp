@@ -1,9 +1,8 @@
 package com.dicoding.dstoryapp.ui.auth.register
 
 import androidx.lifecycle.ViewModel
-import com.dicoding.dstoryapp.utils.Repository
+import com.dicoding.dstoryapp.utils.StoryRepository
 
-class RegisterViewModel(private val repository: Repository) : ViewModel() {
-    fun sendRegisterForm(name: String, email: String, password: String) =
-        repository.submitRegisterForm(name, email, password)
+class RegisterViewModel(private val storyRepository: StoryRepository) : ViewModel() {
+    fun register(name: String, email: String, password: String) = storyRepository.signup(name, email, password)
 }

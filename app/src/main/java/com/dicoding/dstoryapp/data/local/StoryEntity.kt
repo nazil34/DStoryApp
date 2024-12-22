@@ -14,14 +14,22 @@ data class StoryEntity(
     val id: String,
 
     @ColumnInfo(name = "name")
-    val name: String,
+    val name: String?,
 
     @ColumnInfo(name = "photoUrl")
-    val photoUrl: String,
+    val photoUrl: String?,
 
     @ColumnInfo(name = "createdAt")
-    val createdAt: String,
+    val createdAt: String?,
 
     @ColumnInfo(name = "description")
-    val description: String
+    val description: String?,
+
+    //update
+    @ColumnInfo(name = "lat")
+    val lat: Double?,
+
+    @ColumnInfo(name = "lon")
+    val lon: Double?
+
 ): Parcelable

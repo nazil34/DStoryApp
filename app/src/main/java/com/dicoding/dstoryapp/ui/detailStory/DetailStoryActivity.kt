@@ -2,37 +2,46 @@ package com.dicoding.dstoryapp.ui.detailStory
 
 import android.graphics.Typeface
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.view.MenuItem
+import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.ActionBar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.dicoding.dstoryapp.R
-import com.dicoding.dstoryapp.data.local.StoryEntity
+import com.dicoding.dstoryapp.data.remote.response.ListStory
 import com.dicoding.dstoryapp.databinding.ActivityDetailStoryBinding
 
 class DetailStoryActivity : AppCompatActivity() {
-    private lateinit var binding: ActivityDetailStoryBinding
+    private var _binding : ActivityDetailStoryBinding? = null
+    private val binding get() = _binding!!
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityDetailStoryBinding.inflate(layoutInflater)
+        _binding = ActivityDetailStoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.progressBar.visibility = android.view.View.VISIBLE
 
         setActionBar()
-        val story = intent.getParcelableExtra<StoryEntity>(EXTRA_DETAIL)
-        story?.let {
-            binding.progressBar.visibility = android.view.View.GONE
-            binding.username.text = it.name
-            binding.uploadAt.text = it.createdAt
-            binding.desc.text = it.description
-            Glide.with(this)
-                .load(it.photoUrl)
-                .placeholder(R.drawable.ic_place_holder)
-                .into(binding.imageStory)
+        val listStoryItem: ListStory? = intent.getParcelableExtra(EXTRA_DETAIL)
+        binding.apply {
+            progressBar.visibility = View.VISIBLE
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (listStoryItem != null) {
+                    Glide.with(this@DetailStoryActivity)
+                        .load(listStoryItem.photoUrl)
+                        .placeholder(R.drawable.ic_place_holder)
+                        .into(binding.imageStory)
+
+                    username.text = listStoryItem.name
+                    desc.text = listStoryItem.description
+
+                    progressBar.visibility = View.GONE
+                }
+            }, 1000)
         }
     }
 
